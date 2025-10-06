@@ -1,0 +1,10 @@
+[Unit]
+Description=Run TOR Bridge Bot every hour
+Requires=tor-bridge-bot.service
+
+[Timer]
+OnCalendar=hourly
+Persistent=true
+
+[Install]
+WantedBy=timers.target

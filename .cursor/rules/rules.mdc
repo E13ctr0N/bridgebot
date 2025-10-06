@@ -1,0 +1,84 @@
+---
+description:
+globs:
+alwaysApply: true
+---
+# ─────────────────────────────────────────────
+#  Cursor Rules: TOR Bridges → Telegram
+#  MCP: sequential-thinking + Context7
+# ─────────────────────────────────────────────
+
+# Terminal & Shell Rules
+
+## Shell Environment
+- Все команды должны быть совместимы с **Git Bash** на Windows
+- Используй синтаксис **bash**, а не PowerShell или cmd
+- Пути указывай в Unix-стиле: `/c/Users/...` вместо `C:\Users\...`
+
+## Command Syntax
+- Для навигации используй: `cd /c/path/to/folder`
+- Для запуска Python: `python script.py` или `python3 script.py`
+- Для установки пакетов: `pip install package` или `pip3 install package`
+
+## Project Specific
+- Рабочая директория проекта: `/x/1NewProject/MostTor/`
+- Все пути относительно этой директории
+- Для активации виртуального окружения используй: `source venv/Scripts/activate`
+
+
+## 1. Общий порядок работы
+1. Использовать sequential-thinking для планирования задачи.
+2. Использовать Context7, если нужны свежие примеры кода / доки по библиотеке.
+3. Сохранять хэши уже отправленных мостов локально.
+4. Не парсить чаще 1 раза в 60 минут; не логировать сами мосты.
+
+## 2. Структура проекта
+tor-bridge-parser/
+├── src/
+│   ├── parser.py          # парсинг bridges.torproject.org
+│   ├── telegram.py        # отправка в группу
+│   ├── storage.py         # локальный kv-хранилище хэшей
+│   └── main.py
+├── .env
+├── requirements.txt
+├── .cursorrules           # этот файл
+└── .cursor/mcp.json       # конфигурация MCP-серверов
+
+## 3. Как вызывать MCP-инструменты
+- Начни промпт со слов «use sequential-thinking» — Cursor разобьёт задачу на шаги.
+- Добавь фразу «use context7» (или «use library /&lt;lib&gt;»), если нужны свежие сниппеты
+  по конкретной библиотеке (python-telegram-bot, httpx, beautifulsoup4 и др.).
+
+## 4. Пример рабочего промпта
+use sequential-thinking
+use library /python-telegram-bot/python-telegram-bot
+Сгенерируй скрипт, который:
+1. Парсит obfs4-мосты с https://bridges.torproject.org/bridges?transport=obfs4
+2. Фильтрует уже отправленные (храним хэши локально в sqlite)
+3. Отправляет новые мосты в Telegram-группу через Bot API
+4. Логирует только хэши и дату, не сами IP
+
+## 5. Ограничения и безопасность
+- Все секреты (BOT_TOKEN, CHAT_ID) берём из .env.
+- Не коммитим .env и *.log.
+- Не парсим &gt;1 страницы за сессию, чтобы не попасть в ban.
+- Периодичность запуска — cron каждые 10 минут (можно later).
+
+## 6. Формат Telegram-сообщения
+🧅 TOR obfs4 bridges (UTC: 2025-10-05 14:30)
+
+Сообщение ≤ 4096 символов, мосты разделяем переводом строки.
+
+## 7. Хранилище
+- Использовать модуль storage.py (dict → sqlite → упадёт в gitignore).
+- Ключ — sha256(bridge_line), значение — timestamp отправки.
+
+## 8. Отладка
+- DEBUG=1 в .env → выводим в консоль, но не в Telegram.
+- Логи пишем в logs/rotating-file, не печатаем IP.
+
+## 9. Контрольные вопросы перед генерацией кода
+1. Есть ли свежая дока нужной библиотеки? → use context7
+2. Нужно ли разбить задачу на шаги? → use sequential-thinking
+3. Все ли секреты в .env?
+4. Не нарушаем ли мы ToS сайта?

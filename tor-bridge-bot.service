@@ -1,0 +1,14 @@
+[Unit]
+Description=TOR Bridge Bot
+After=network.target
+
+[Service]
+Type=oneshot
+User=username
+WorkingDirectory=/home/username/tor-bridge-bot
+ExecStart=/usr/bin/python3 /home/username/tor-bridge-bot/src/main.py
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
