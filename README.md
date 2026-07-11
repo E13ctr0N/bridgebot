@@ -2,6 +2,8 @@
 
 A Python application that automatically fetches TOR obfs4 bridges from `bridges.torproject.org` and sends new bridges to a Telegram group.
 
+**Live bot:** [@BridgeTorHelp](https://t.me/BridgeTorHelp)
+
 ## Features
 
 - 🔍 **Automatic Bridge Parsing**: Fetches obfs4 bridges from the official TOR project website
@@ -37,7 +39,8 @@ tor-bridge-bot/
 
 1. **Clone or download the project**:
    ```bash
-   cd X:\1NewProject\MostTor
+   git clone https://github.com/E13ctr0N/bridgebot.git
+   cd bridgebot
    ```
 
 2. **Install dependencies**:
@@ -46,7 +49,7 @@ tor-bridge-bot/
    ```
 
 3. **Configure environment variables**:
-   - Copy `.env` file and edit the values:
+   - Create a local `.env` file and edit the values:
    ```env
    BOT_TOKEN=your_bot_token_here
    CHAT_ID=your_chat_id_here
@@ -107,7 +110,7 @@ Set up a cron job or Windows Task Scheduler to run the bot periodically:
 - Set trigger to run every 1 hour
 - Action: Start a program
 - Program: `python`
-- Arguments: `X:\1NewProject\MostTor\src\main.py`
+- Arguments: `C:\path\to\bridgebot\src\main.py`
 
 **Linux (Systemd Timer)** - Рекомендуется:
 ```bash
